@@ -81,17 +81,28 @@ and goes home. The blue trail is the path the cup followed. After that, a matplo
 window shows the same paths from above and in C-space. Close it to take the next order.
 Type `quit` to stop. Mouse: scroll = zoom, Ctrl + drag = rotate.
 
-### Web version (3D in the browser)
+### Web version (3D café in the browser)
 
-`web/index.html` is a three.js page that shows the same café and plays the routes Python planned.
-Python stays the brain: `python export_web.py` runs the Prolog rules, IK, the C-space map, A* and
-RRT for every order on every layout and saves `web/routes.json` (~1 min). The page has three tabs:
-**Order** (pick or type an order, see the Prolog facts and the plan), **Joints** (drag θ1/θ2 yourself,
-with live forward kinematics, the 2×2 Jacobian and manipulability) and **Plan** (the C-space map with
-the route and a live dot, plus A* vs RRT numbers).
+`web/index.html` is a three.js café that **plans live in the browser**. `web/planner.js` is a JavaScript
+port of the Python planning code (IK, the 2-D collision check, the 90×90 C-space grid, A*, RRT with
+shortcutting, and the Python copy of the recipe rules). `node web/check_against_python.js` checks it
+against the Python results in `web/routes.json` (made by `python export_web.py`). The two C-space maps
+agree on 99.9% of cells, and all 252 orders give the same plan / no-plan answer.
+
+Things to try:
+- **Café tab:** open the café. Customers sit at the tables and order, and the robot makes each drink
+  (grab a cup, visit each station, pour, serve). Tips depend on how long they waited.
+- **Drag** the kettle, milk jug, sugar jar or syrup around the counter. The C-space map (bottom right)
+  is rebuilt instantly and the robot replans. Drag one off the counter to put it on the shelf, and the
+  rules refuse drinks that need it.
+- **Order tab:** type or pick an order and see the facts given to the rules and the stations they chose.
+- **Joints tab:** click anywhere on the counter and the arm plans a path there, or drag θ1/θ2 yourself
+  (live forward kinematics, Jacobian, manipulability).
+- **Plan tab:** the C-space map with A*'s explored cells or RRT's tree, the route, and a
+  "Race A* vs RRT" button that plans the same drink with both and compares them.
 
 To open it on your laptop: `cd web && python -m http.server 8000`, then visit http://localhost:8000.
-(Opening the file directly won't work, because browsers block loading routes.json from disk.)
+It is also deployed on Vercel (static site, `vercel.json` serves the `web/` folder).
 
 ## 3. What each file does
 
@@ -111,8 +122,10 @@ To open it on your laptop: `cd web && python -m http.server 8000`, then visit ht
 | `experiments.py` | Runs every planner on every order and layout, saves CSVs + charts | |
 | `record_video.py` | Records the demo to MP4/GIF | |
 | `plots.py` | Workspace and comparison charts | |
-| `export_web.py` | Saves all plans to `web/routes.json` for the web version | |
-| `web/index.html` | The three.js web version | |
+| `export_web.py` | Saves Python's plans to `web/routes.json` (used to check the web planner) | |
+| `web/index.html` | The three.js café (live planning, drag-and-drop, café mode) | |
+| `web/planner.js` | JavaScript port of the planners and rules, used by the web page | |
+| `web/check_against_python.js` | Checks the JavaScript planner against Python's results | |
 | `proposal.md` | Text for the proposal form | |
 | `results/` | Example output of `experiments.py` | |
 
