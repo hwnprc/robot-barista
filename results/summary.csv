@@ -1,0 +1,4 @@
+planner,orders,move_success,success_rate,length,time_ms,time_incl_map_ms,nodes,checks
+straight line,228,0,0.0,nan,2.5174,2.5174,2.0,69.3684
+A*,228,0.9834,0.9123,13.1577,9.1925,232.6316,1367.9561,8100.0
+RRT,684,0.9793,0.8918,13.3238,521.9097,521.9097,1051.5629,11048.8465

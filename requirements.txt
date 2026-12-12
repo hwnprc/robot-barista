@@ -1,0 +1,10 @@
+# core (needed)
+pybullet
+numpy
+matplotlib
+pillow
+# optional: real Prolog for the order rules (also needs SWI-Prolog: brew install swi-prolog)
+pyswip
+# optional: offline voice ordering (also needs a Vosk model folder, see README)
+vosk
+sounddevice
