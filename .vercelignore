@@ -1,0 +1,4 @@
+# Only the website in web/ is deployed; the Python code runs locally.
+*.py
+requirements.txt
+results/
